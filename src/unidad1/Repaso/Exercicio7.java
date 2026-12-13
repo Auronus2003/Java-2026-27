@@ -9,23 +9,42 @@ public class Exercicio7 {
         int[] cantidades = {0, 2, 3, 4};
         double[] prezos = {1.05, 1.12, 0.35, 7.50};
         String produto;
-        int contador = 0, pos = 0;
-        int cantidad = 0;
-// Completar...
+        int pos;
+        int cantidad;
+        double total = 0;
+
+        System.out.println("Lista da compra...");
         do {
-            System.out.println("Dime o nome do producto(FIN para rematar):");
-            produto = sc.nextLine();
+            System.out.print("Nome do produto (FIN para rematar): ");
+            produto = sc.nextLine().trim();
 
-            System.out.println("Dime a cantidade que se desexa mercar:");
-            cantidad = sc.nextInt();
-            if (cantidad < 100 && cantidad > 0) {
-                System.out.println("Cantidad: " + cantidad);
+            if (!produto.equalsIgnoreCase("FIN")) {
+                // Buscar o produto sen distinguir maiúsculas/minúsculas
+                pos = -1;
+                for (int i = 0; i < produtos.length && pos == -1; i++) {
+                    if (produtos[i].equalsIgnoreCase(produto)) {
+                        pos = i;
+                    }
+                }
 
-            } else {
-                System.out.println("Cantidade non válida");
+                if (pos == -1) {
+                    System.out.println("Produto non atopado...");
+                } else {
+                    System.out.print("Cantidade: ");
+                    cantidad = sc.nextInt();
+                    sc.nextLine(); // consumir o resto da liña
+
+                    if (cantidad < 1 || cantidad > cantidades[pos]) {
+                        System.out.println("Cantidade non válida...");
+                    } else {
+                        cantidades[pos] -= cantidad;
+                        total += cantidad * prezos[pos];
+                    }
+                }
             }
         } while (!produto.equalsIgnoreCase("FIN"));
 
         System.out.println();
+        System.out.printf("Total a pagar: %.2f €%n", total);
     }
 }
