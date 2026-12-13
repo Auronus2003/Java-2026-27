@@ -27,6 +27,23 @@ public class Ex2 {
 
         // TODO: al salir del bucle, llama a amosarFinal(palabra, ...).
         // Pista: para saber si ganó, usa palabraDescuberta(progreso).
+
+        while (vidas > 0 && !palabraDescuberta(progreso)) {
+            amosarEstado(progreso, vidas);
+            char letra = pedirLetra();
+            boolean acertou = descubrirLetra(palabra, progreso, letra);
+
+            if (acertou) {
+                System.out.println("A letra " + letra + " aparece na palabra.");
+            } else {
+                vidas--;
+                System.out.println("A letra " + letra + " non aparece na palabra.");
+                System.out.println("Vidas restantes: " + vidas);
+            }
+            System.out.println();
+        }
+
+        amosarFinal(palabra, palabraDescuberta(progreso));
     }
 
     /**
@@ -40,6 +57,7 @@ public class Ex2 {
         int posicion = aleatorio.nextInt(diccionario.length);
         return diccionario[posicion];
     }
+
     /**
      * Crea un array de caracteres de ese tamaño, todo relleno de '_'.
      * Pista: new char[tamano] y un for para rellenarlo.
@@ -60,26 +78,37 @@ public class Ex2 {
      */
     public static void amosarEstado(char[] progreso, int vidas) {
         // TODO
-
+        System.out.print("Palabra: ");
+        for (int i = 0; i < progreso.length; i++) {
+            System.out.print(progreso[i] + " ");
+        }
+        System.out.println();
+        System.out.println("Vidas restantes: " + vidas);
+        System.out.println();
     }
 
     /**
      * Pide una letra hasta que el usuario escriba un único carácter alfabético.
      * Devuelve la letra en mayúscula.
      * Pistas:
-     *  - lee con sc.nextLine() dentro de un do-while;
-     *  - es válida si texto.length() == 1 y Character.isLetter(texto.charAt(0));
-     *  - el diccionario está en mayúsculas, así que usa Character.toUpperCase(...).
+     * - lee con sc.nextLine() dentro de un do-while;
+     * - es válida si texto.length() == 1 y Character.isLetter(texto.charAt(0));
+     * - el diccionario está en mayúsculas, así que usa Character.toUpperCase(...).
      */
     public static char pedirLetra() {
         // TODO
         String texto;
+        boolean valida;
         do {
             System.out.print("Introduce unha letra: ");
             texto = sc.nextLine();
-        } while ();
+            valida = texto.length() == 1 && Character.isLetter(texto.charAt(0));
+            if (!valida) {
+                System.out.println("Debes introducir un único carácter alfabético.");
+            }
+        } while (!valida);
 
-        return ' ';
+        return Character.toUpperCase(texto.charAt(0));
     }
 
     /**
@@ -90,7 +119,14 @@ public class Ex2 {
      */
     public static boolean descubrirLetra(String palabra, char[] progreso, char letra) {
         // TODO
-        return false;
+        boolean acertou = false;
+        for (int i = 0; i < palabra.length(); i++) {
+            if (palabra.charAt(i) == letra) {
+                progreso[i] = letra;
+                acertou = true;
+            }
+        }
+        return acertou;
     }
 
     /**
@@ -100,7 +136,12 @@ public class Ex2 {
      */
     public static boolean palabraDescuberta(char[] progreso) {
         // TODO
-        return false;
+        for (int i = 0; i < progreso.length; i++) {
+            if (progreso[i] == '_') {
+                return false;
+            }
+        }
+        return true;
     }
 
     /**
@@ -110,5 +151,18 @@ public class Ex2 {
      */
     public static void amosarFinal(String palabra, boolean vitoria) {
         // TODO
+        if (vitoria) {
+            System.out.print("Palabra: ");
+            for (int i = 0; i < palabra.length(); i++) {
+                System.out.print(palabra.charAt(i) + " ");
+            }
+            System.out.println();
+            System.out.println();
+            System.out.println("Parabéns! Descubríches a palabra.");
+            System.out.println("Vitoria!");
+        } else {
+            System.out.println("Derrota! Esgotaches as vidas.");
+            System.out.println("A palabra secreta era: " + palabra);
+        }
     }
 }
