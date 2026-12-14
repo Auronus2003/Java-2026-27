@@ -131,7 +131,7 @@ public class GestionNotas {
 
     static void mostrarAlumnos(String[] nombres, double[] notas, double min, double max) {
         for (int i = 0; i < notas.length; i++) {
-            if (notas[i] < min && notas[i] > max) {
+            if (notas[i] >= min && notas[i] <= max) {
                 System.out.println("\t" + nombres[i] + " " + notas[i]);
             }
         }
@@ -177,7 +177,7 @@ public class GestionNotas {
 
     static int buscarAlumno(String[] nombres, String alumno) {
         for (int i = 0; i < nombres.length; i++) {
-            if (nombres[i].equals(alumno)) {
+            if (nombres[i].equalsIgnoreCase(alumno)) {
                 return i;
             }
         }
@@ -230,7 +230,7 @@ public class GestionNotas {
                 contador++;
             }
         }
-        return 0;
+        return contador;
     }
 
     private static double obtenerNota(double[] notas, int posicion) {
